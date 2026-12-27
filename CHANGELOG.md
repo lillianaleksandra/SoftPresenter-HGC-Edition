@@ -9,6 +9,7 @@ Your changes on 1.0.0: Announce on songs and playlists, keys for stage layouts a
 
 ### New
 
+- **Drag the panels.** The left column (the schedule and the libraries) and the right column (the preview, the layer keys and the tabs for timers, messages, props and the rest) can be made wider or narrower by dragging the strip at their edge, and the preview can be made shorter, to give the tabs below it more room, by dragging the strip under it, as the media bin's grip does. The middle column keeps at least 440 points, nothing changes until something is dragged, and the sizes are kept with the settings. The Edit view's left column follows the width; its right column keeps its usual width.
 - **Announce.** A megaphone on each song's bar sends the song to the Announcements layer, and a media playlist's own line has Play, Each Picture (with a Custom time you type in seconds) and a megaphone. What you click in a song or playlist that is announcing goes on the layer too, and a slide there is drawn over any picture or video. The preview's lamp is green when anything is on the layer: click it to clear the layer, or, when lit orange, to put what is on screen there.
 - **Keys for stage layouts and macros.** In Settings > Keys, any key can switch to a stage layout, to the next or previous one, or run a macro.
 - **Main and Translation for a text box.** A text box's Shows list has Main and Translation, to show only the slide's main words or only its translation.
