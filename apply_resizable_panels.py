@@ -12,8 +12,8 @@ What it adds (Service and Bible views; the Edit view follows the left column's w
   * the RIGHT column (preview, layer keys, tabs for timers, messages, props, ...): drag the
     strip at its left edge;
   * the TAB SECTION (timers, messages, props and the rest): drag the strip above its tab keys
-    up to make the section taller, which squeezes everything above it (the preview first, then
-    the layer keys and Clear All), and down to give that back.
+    up to make the section taller, which squeezes everything above it (the preview's picture
+    first, down to a small one, then the layer keys and Clear All), and down to give that back.
 
 The sizes are kept with the other settings. Nothing changes until something is dragged: the
 usual sizes are the starting point, and the middle column always keeps at least 440 points.
@@ -83,8 +83,11 @@ const LEFT_EXTRA: std::ops::RangeInclusive<f32> = -50.0..=200.0;
 const RIGHT_EXTRA: std::ops::RangeInclusive<f32> = -30.0..=220.0;
 /// The least room the middle column keeps in any window.
 const MIDDLE_LEAST: f32 = 440.0;
-/// The most the preview may be made shorter by hand: what it gives up in a short window, at most.
-const PREVIEW_LESS_MOST: f32 = 180.0 - LEAST_PICTURE;
+/// The least height the preview's picture may be given by hand (it is 180 in a tall window, and
+/// a short window keeps it at [`LEAST_PICTURE`] or more); the picture follows its room, 16 to 9.
+const LEAST_PICTURE_BY_HAND: f32 = 48.0;
+/// The most the preview may be made shorter by hand.
+const PREVIEW_LESS_MOST: f32 = 180.0 - LEAST_PICTURE_BY_HAND;
 /// What the layer keys, Clear All and the gap above the tab keys give up, at most, when the tab
 /// section is made taller after the preview has given all it can: the difference between the
 /// usual sizes (44, 50, 18) and the ones a short window has (36, 40, 12), two rows of keys over.
