@@ -29,6 +29,17 @@ checks run, with test windows kept out of the way:
 picture tests in `crates/sp-render/tests/golden.rs` compare against pictures made on the
 maintainer's Mac, so they may differ on yours; say so in your pull request if they do.
 
+### The Remote Control page
+
+The page a phone, tablet or laptop opens to run the show has a folder and a guide of its own,
+[remote-page/](remote-page/README.md). You can work on it with Python and a browser alone, without
+building SoftPresenter. The files in `crates/sp-app/src/remote/page/` are packed from it: never
+edit them by hand. If only the page changed, run its two checks in place of the three above, and
+leave those to the automatic checks:
+
+    python3 remote-page/bundle.py --check
+    python3 remote-page/checks.py --all
+
 ### Signing the Mac app you build
 
 `scripts/macos-app.sh` signs the app it makes. With no signing identity on your Mac it signs
@@ -49,8 +60,22 @@ give your Mac a code-signing identity of its own, once; the script uses one name
     rm key.pem cert.pem local.p12
 
 It signs only what you build on that Mac; it isn't trusted anywhere else and needs no Apple
-account. Never commit a key or certificate: `.gitignore` refuses the usual file types. Builds
-for others will be signed with a proper Developer ID when there are any.
+account. Never commit a key or certificate: `.gitignore` refuses the usual file types. The
+builds the project shares are signed with its Developer ID and notarized afterwards, on the
+maintainer's Mac (`scripts/macos-sign-notarize.sh`), then put in the disk image people download
+(`scripts/macos-dmg.sh`); you don't need one.
+
+### Windows builds
+
+`scripts/windows-package.sh` makes an unsigned zip, which is all you need to try a change on
+Windows. The Windows builds the project shares are signed afterwards on the maintainer's
+computer, with `scripts/windows-sign.sh` and the project's Microsoft Artifact Signing account;
+you don't need a certificate.
+
+`scripts/windows-installer.sh` builds the Windows installer from a zip, with NSIS
+(`brew install makensis` on a Mac, or the `nsis` package on Linux). The installer is for one
+user and needs no administrator; see the top of `packaging/windows/SoftPresenter.nsi` for what
+it does.
 
 ## Sending a change
 
